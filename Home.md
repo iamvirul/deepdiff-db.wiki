@@ -29,7 +29,8 @@ DeepDiff DB compares two databases (production vs. development) at both the sche
 
 ```bash
 # Install
-brew install iamvirul/tap/deepdiff-db
+brew tap iamvirul/deepdiff-db
+brew install deepdiff-db
 
 # Create config
 cat > deepdiffdb.yaml <<EOF
