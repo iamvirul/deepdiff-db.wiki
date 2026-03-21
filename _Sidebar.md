@@ -20,6 +20,7 @@
 - [Conflict Resolution](Conflict-Resolution)
 - [HTML Reports](HTML-Reports)
 - [Driver Support](Driver-Support)
+- [GitHub Action](GitHub-Action)
 
 ### Development
 - [Contributing](Contributing)
