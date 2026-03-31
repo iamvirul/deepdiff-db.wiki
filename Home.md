@@ -21,6 +21,7 @@ DeepDiff DB compares two databases (production vs. development) at both the sche
 | [CLI Reference](CLI-Reference) | All commands, flags, and examples |
 | [Configuration Reference](Configuration-Reference) | Full YAML config schema with field descriptions |
 | [HTML Reports](HTML-Reports) | Interactive diff reports generated with `--html` |
+| [Git-Like Versioning](Git-Like-Versioning) | Commit diff snapshots, manage branches, visualise history, generate rollback SQL |
 | [Contributing](Contributing) | Dev setup, test strategy, and PR guidelines |
 
 ---
@@ -76,4 +77,5 @@ deepdiff-db apply --pack ./diff-output/migration_pack.sql
 - **Checkpoint/resume** — interrupted operations pick up exactly where they left off
 - **Conflict resolution** — per-table strategies (`ours`, `theirs`, `manual`) for rows that diverged in both databases
 - **HTML reports** — interactive tab-based report with schema diff, row diffs, conflict viewer, and SQL preview
+- **Git-like versioning** — commit diff snapshots, create branches, visualise history with ASCII tree, generate rollback SQL offline
 - **Multi-database** — MySQL, PostgreSQL, SQLite, MSSQL, Oracle

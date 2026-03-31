@@ -16,6 +16,7 @@
 - [Content Layer](Content-Layer)
 
 ### Features
+- [Git-Like Versioning](Git-Like-Versioning)
 - [Checkpoint & Resume](Checkpoint-and-Resume)
 - [Conflict Resolution](Conflict-Resolution)
 - [HTML Reports](HTML-Reports)

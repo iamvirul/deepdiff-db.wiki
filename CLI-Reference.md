@@ -231,6 +231,55 @@ See [Conflict Resolution](Conflict-Resolution) for full details.
 
 ---
 
+### `version`
+
+Git-like versioning for database diffs. Stores schema and data diff snapshots as commits so you can browse history, compare any two points in time, manage branches, and generate rollback SQL — all without a live database connection after the commit is taken.
+
+```bash
+deepdiffdb version <subcommand> [flags]
+```
+
+| Subcommand | Description |
+|---|---|
+| `version init` | Initialise a `.deepdiffdb/` repository in the current directory |
+| `version commit` | Run a full diff and store the result as a new commit |
+| `version log` | Show commit history from newest to oldest |
+| `version diff <h1> <h2>` | Compare schema evolution between two commits |
+| `version rollback <hash>` | Generate rollback SQL to undo the changes in a commit |
+| `version branch [<name>]` | List branches, or create a new one |
+| `version checkout <branch>` | Switch to a branch |
+| `version tree` | Show ASCII commit graph for all branches |
+
+See [Git-Like Versioning](Git-Like-Versioning) for the full reference, workflow examples, and storage layout details.
+
+**Quick example:**
+
+```bash
+# Initialise once
+deepdiffdb version init
+
+# Commit a baseline snapshot on main
+deepdiffdb version commit --message "V1: baseline" --author "Alice"
+
+# Create and switch to a feature branch
+deepdiffdb version branch feature
+deepdiffdb version checkout feature
+
+# Commit experimental schema change on the feature branch
+deepdiffdb version commit --message "V2: add reviews table" --author "Bob"
+
+# Switch back to main
+deepdiffdb version checkout main
+
+# Visualise the full branch history
+deepdiffdb version tree
+
+# Generate rollback SQL for any commit
+deepdiffdb version rollback --out rollback_v2.sql <hash>
+```
+
+---
+
 ## Exit Codes
 
 | Code | Meaning |
