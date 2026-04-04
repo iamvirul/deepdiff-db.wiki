@@ -255,18 +255,19 @@ See [Git-Like Versioning](Git-Like-Versioning) for the full reference, workflow 
 **Quick example:**
 
 ```bash
-# Initialise once
+# Initialise once — authenticate with GitHub for verified authorship
 deepdiffdb version init
+# → prompts GitHub device flow; stores identity in .deepdiffdb/config
 
-# Commit a baseline snapshot on main
-deepdiffdb version commit --message "V1: baseline" --author "Alice"
+# Commit a baseline snapshot on main (author set automatically from config)
+deepdiffdb version commit --message "V1: baseline"
 
 # Create and switch to a feature branch
 deepdiffdb version branch feature
 deepdiffdb version checkout feature
 
 # Commit experimental schema change on the feature branch
-deepdiffdb version commit --message "V2: add reviews table" --author "Bob"
+deepdiffdb version commit --message "V2: add reviews table"
 
 # Switch back to main
 deepdiffdb version checkout main
