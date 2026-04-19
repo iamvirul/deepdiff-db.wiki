@@ -48,6 +48,22 @@ Compares the schema (structure) of prod and dev databases without touching row d
 deepdiff-db schema-diff --config deepdiffdb.yaml
 ```
 
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--output-dir` | — | Override `output.dir` from config at runtime. Useful for pre-commit hooks and CI runners that redirect output to a temp directory without editing the config file. |
+| `--quiet` | `false` | Suppress progress bars, metrics summary, and informational stdout output. Automatically raises the effective log level from `info` → `warn` so the tool is fully silent on success. Explicit `--log-level debug` overrides this. |
+
+**CI / pre-commit usage:**
+```bash
+# Fully silent on success — non-zero exit on drift
+deepdiffdb schema-diff --config deepdiffdb.yaml --quiet
+
+# Write output to a temp dir, then clean up (pre-commit hooks)
+deepdiffdb schema-diff --config deepdiffdb.yaml \
+  --output-dir /tmp/deepdiff-$$ \
+  --quiet
+```
+
 **Output files:**
 - `{output_dir}/schema_diff.json`
 - `{output_dir}/schema_diff.txt`
